@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, ubuntu-24.04-arm, windows-2025, windows-11-arm, macos-15-intel, macos-15]
+        os: [ubuntu-24.04, ubuntu-24.04-arm, windows-2025, windows-11-arm, macos-26-intel, macos-26]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -37,3 +37,13 @@ jobs:
       - run: python -m pip install -r scripts/test-requirements.txt
       - run: cargo build --locked
       - run: python scripts/compat.py target/debug/sdistly
+  version-control:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y mercurial subversion brz
+      - run: cargo build --locked
+      - run: python3 scripts/vcs.py target/debug/sdistly
+
