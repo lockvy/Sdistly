@@ -1,0 +1,56 @@
+name: macOS
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  apple:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-26-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: cargo test --locked --all-features
+      - run: cargo build --locked --release
+      - run: |
+          target/release/sdistly --version
+          file="sdistly-$(rustc -vV | awk '/^host:/ {print $2}')"
+          mkdir packages
+          cp target/release/sdistly "packages/$file"
+          cd packages && shasum -a 256 "$file" > "$file.sha256"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: native-${{ matrix.os }}
+          path: packages/*
+          if-no-files-found: error
+  attach:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: apple
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          merge-multiple: true
+          path: packages
+      - name: Attach tested binaries to an existing release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd packages
+          sha256sum --check *.sha256
+          for attempt in {1..30}; do
+            if gh release view "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              gh release upload "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" ./*
+              exit 0
+            fi
+            sleep 20
+          done
+          exit 1

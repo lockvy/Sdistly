@@ -1,0 +1,24 @@
+name: Bug report
+description: Report an unexpected comparison, crash or documentation error.
+body:
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include Sdistly version, OS, VCS, backend and Python version if used.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal reproduction
+      description: Supply synthetic filenames, configuration and exact commands. Remove private data.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and observed behavior
+      description: Include the exit code and relevant diagnostics.
+    validations:
+      required: true

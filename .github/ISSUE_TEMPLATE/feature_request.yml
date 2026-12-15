@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest a change to a packaging workflow.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What packaging problem needs solving?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What command and output would help?
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Alternatives and compatibility concerns

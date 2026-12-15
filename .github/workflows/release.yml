@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, ubuntu-24.04-arm, windows-2025, windows-11-arm, macos-26-intel, macos-26]
+        os: [ubuntu-24.04, ubuntu-24.04-arm, windows-2025, windows-11-arm]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -54,10 +54,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd packages
-          test "$(ls sdistly-* | wc -l)" -eq 6
+          test "$(ls sdistly-* | wc -l)" -eq 4
           cp ../LICENSE ../THIRD_PARTY_NOTICES.md .
           sha256sum sdistly-* LICENSE THIRD_PARTY_NOTICES.md > SHA256SUMS
           flags=()
           if [[ "$GITHUB_REF_NAME" == *-* ]]; then flags+=(--prerelease); fi
           gh release create "$GITHUB_REF_NAME" --verify-tag "${flags[@]}" --title "Sdistly $GITHUB_REF_NAME" --notes-file ../CHANGELOG.md ./*
-
