@@ -1,0 +1,9 @@
+/target/
+/.local/
+/site/
+__pycache__/
+*.egg-info/
+*.pyc
+.venv/
+.DS_Store
+*.bak

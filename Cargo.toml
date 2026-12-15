@@ -1,0 +1,41 @@
+[workspace]
+resolver = "3"
+
+[package]
+name = "sdistly"
+version = "0.1.0-alpha.1"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+description = "Compare Python source distributions with version control and repair MANIFEST.in"
+repository = "https://github.com/lockvy/Sdistly"
+categories = ["command-line-utilities", "development-tools"]
+keywords = ["sdist", "python", "manifest", "packaging"]
+include = ["src/**", "LICENSE", "README.md", "Cargo.*", "THIRD_PARTY_NOTICES.md"]
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4.5", features = ["derive"] }
+clap_complete = "4.5"
+flate2 = "1"
+globset = "0.4"
+rayon = "1"
+roxmltree = "0.21"
+serde = {version = "1", features = ["derive"]}
+serde_json = "1"
+similar = "2"
+tar = {version = "0.4", default-features = false}
+tempfile = "3"
+toml = "0.9"
+walkdir = "2"
+zip = {version = "6", default-features = false, features=["deflate"]}
+
+[target.'cfg(target_os = "macos")'.dependencies]
+unicode-normalization = "0.1"
+
+[profile.release]
+lto = "thin"
+strip = true
+
+[lints.rust]
+unsafe_code = "forbid"
