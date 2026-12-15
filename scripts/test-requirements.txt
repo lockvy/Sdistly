@@ -1,0 +1,10 @@
+build==1.6.1
+setuptools==84.2.1
+wheel
+check-manifest==0.51
+hatchling
+poetry-core
+flit_core
+pdm-backend
+uv-build
+psutil

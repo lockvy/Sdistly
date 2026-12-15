@@ -354,7 +354,11 @@ pub fn analyze(root: &Path, project: &Project, mode: &Mode) -> Result<Report> {
                 findings.push(Finding::new("Q005", p, "Archive contains a link"))
             }
             for p in dist.files.keys() {
+                let uv_metadata = project.backend == "uv_build"
+                    && !c.ignore_default_rules
+                    && p == "pyproject.toml.orig";
                 if !tracked.contains(p)
+                    && !uv_metadata
                     && !ignored(p)
                     && (!setuptools || rules.decision(p) != Some(false))
                 {
@@ -387,7 +391,14 @@ pub fn analyze(root: &Path, project: &Project, mode: &Mode) -> Result<Report> {
         .filter_map(|p| manifest::suggest(p))
         .collect();
     stages.insert("suggest", elapsed(plan));
-    findings.sort_by(|a, b| (&a.code, &a.path, &a.message).cmp(&(&b.code, &b.path, &b.message)));
+    let rank = |f: &Finding| match f.severity {
+        "error" => 0,
+        "warning" => 1,
+        _ => 2,
+    };
+    findings.sort_by(|a, b| {
+        (rank(a), a.code, &a.path, &a.message).cmp(&(rank(b), b.code, &b.path, &b.message))
+    });
     findings.dedup_by(|a, b| a.code == b.code && a.path == b.path && a.message == b.message);
     ensure!(!tracked.is_empty(), "no tracked files");
     Ok(Report {

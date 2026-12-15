@@ -14,7 +14,8 @@ pub(crate) fn pair(
     isolate: bool,
 ) -> Result<(Inventory, Inventory)> {
     let python = if python.components().count() > 1 {
-        python.canonicalize()?
+        // Resolving a venv symlink would silently select the system Python.
+        std::path::absolute(python)?
     } else {
         python.to_owned()
     };
@@ -22,6 +23,11 @@ pub(crate) fn pair(
         let out = tempfile::tempdir()?;
         let mut cmd = Command::new(&python);
         cmd.current_dir(cwd);
+        if let Some(bin) = python.parent().filter(|p| p.is_absolute()) {
+            let path = std::env::var_os("PATH").unwrap_or_default();
+            let dirs = std::iter::once(bin.to_owned()).chain(std::env::split_paths(&path));
+            cmd.env("PATH", std::env::join_paths(dirs)?);
+        }
         if let Some(v) = version {
             cmd.env("SETUPTOOLS_SCM_PRETEND_VERSION", v);
         }
