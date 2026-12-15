@@ -1,0 +1,62 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, windows-2025, windows-11-arm, macos-15-intel, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Use native Rust
+        shell: bash
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustc -Vv
+      - run: cargo test --locked --all-features
+      - run: cargo build --release --locked
+      - shell: bash
+        run: |
+          host=$(rustc -vV | awk '/^host:/ {print $2}')
+          ext=""
+          if [[ "$host" == *windows* ]]; then ext=".exe"; fi
+          target/release/sdistly$ext --version | grep -F "${GITHUB_REF_NAME#v}"
+          mkdir -p packages
+          cp target/release/sdistly$ext "packages/sdistly-$host$ext"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: binary-${{ matrix.os }}
+          path: packages/*
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: binary-*
+          merge-multiple: true
+          path: packages
+      - name: Verify matrix and publish assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd packages
+          test "$(ls sdistly-* | wc -l)" -eq 6
+          cp ../LICENSE ../THIRD_PARTY_NOTICES.md .
+          sha256sum sdistly-* LICENSE THIRD_PARTY_NOTICES.md > SHA256SUMS
+          flags=()
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then flags+=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" --verify-tag "${flags[@]}" --title "Sdistly $GITHUB_REF_NAME" --notes-file ../CHANGELOG.md ./*

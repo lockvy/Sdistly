@@ -1,0 +1,6 @@
+- id: sdistly
+  name: Check Python source distribution plan
+  entry: sdistly check --static
+  language: rust
+  pass_filenames: false
+  always_run: true
