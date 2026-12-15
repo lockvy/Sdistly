@@ -414,3 +414,40 @@ fn links() {
     let output = run(&d, &["-v"], 1);
     assert!(output.contains("Q005") && output.contains("S004"));
 }
+#[test]
+fn sibling_metadata_and_oversize() {
+    let d = pkg(&[]);
+    for i in 0..32 {
+        write(d.path(), &format!("docs/{i:02}.txt"), "test");
+    }
+    let p = d.path().join("docs/16.txt");
+    fs::File::create(p)
+        .unwrap()
+        .set_len(11 * 1024 * 1024)
+        .unwrap();
+    write(d.path(), "MANIFEST.in", "graft docs\nexclude tox.ini\n");
+    write(d.path(), "tox.ini", "[check-manifest]");
+    git(d.path(), &["add", "."]);
+    fs::remove_file(d.path().join("docs/30.txt")).unwrap();
+    let o = run(&d, &["-v"], 1);
+    for code in ["S004", "Q002", "Q006"] {
+        assert!(o.contains(code), "{o}")
+    }
+}
+#[test]
+fn required_even_after_prune() {
+    let d = pkg(&[("tests/case.csv", ""), ("MANIFEST.in", "prune tests")]);
+    write(
+        d.path(),
+        "pyproject.toml",
+        "[tool.sdistly]\nrequire=['tests/*.csv']",
+    );
+    assert!(run(&d, &[], 1).contains("S006"));
+}
+#[test]
+fn large_archive_member() {
+    let d = pkg(&[("expected", "")]);
+    let file = d.path().join("sample.tar.gz");
+    tar(&file, &["a/pyproject.toml", "a/expected", "a/a.pyc"]);
+    assert!(run(&d, &["--archive", "sample.tar.gz", "--ignore", "*.pyc"], 0).contains("Q001"));
+}

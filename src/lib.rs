@@ -164,6 +164,41 @@ fn category(p: &str) -> &'static str {
 pub fn check(root: &Path, mode: &Mode) -> Result<Report> {
     analyze(root, &config::load(root)?, mode)
 }
+
+// Win32 directory entries already carry size and link metadata. Amortize
+// enumeration only for runs of adjacent siblings. Sparse directories and
+// cache misses still use the direct path lookup.
+#[cfg(windows)]
+#[derive(Default)]
+struct Siblings<'a> {
+    parent: &'a str,
+    count: usize,
+    entries: std::collections::HashMap<String, fs::Metadata>,
+}
+#[cfg(windows)]
+impl<'a> Siblings<'a> {
+    fn get(&mut self, root: &Path, path: &'a str) -> std::io::Result<fs::Metadata> {
+        let (dir, name) = path.rsplit_once('/').unwrap_or(("", path));
+        if self.parent != dir {
+            self.entries.clear();
+            self.parent = dir;
+            self.count = 0;
+        }
+        self.count += 1;
+        if self.count == 8
+            && let Ok(list) = fs::read_dir(root.join(dir))
+        {
+            for entry in list.take(16384).flatten() {
+                if let (Ok(key), Ok(meta)) = (entry.file_name().into_string(), entry.metadata()) {
+                    self.entries.insert(key, meta);
+                }
+            }
+        }
+        self.entries
+            .remove(name)
+            .map_or_else(|| fs::symlink_metadata(root.join(path)), Ok)
+    }
+}
 /// Analyze with explicit configuration. Relative archive paths use the caller's cwd.
 pub fn analyze(root: &Path, project: &Project, mode: &Mode) -> Result<Report> {
     let start = Instant::now();
@@ -214,6 +249,8 @@ pub fn analyze(root: &Path, project: &Project, mode: &Mode) -> Result<Report> {
     let mut included = 0;
     let mut has_readme = false;
     let mut has_license = false;
+    #[cfg(windows)]
+    let mut siblings = Siblings::default();
     for p in &tracked {
         let bad = generated.is_match(p);
         if bad && !exceptions.is_match(p) {
@@ -230,7 +267,11 @@ pub fn analyze(root: &Path, project: &Project, mode: &Mode) -> Result<Report> {
                 "Cache, temporary file or build artifact tracked",
             ))
         }
-        let meta = match fs::symlink_metadata(root.join(p)) {
+        #[cfg(windows)]
+        let metadata = siblings.get(root, p);
+        #[cfg(not(windows))]
+        let metadata = fs::symlink_metadata(root.join(p));
+        let meta = match metadata {
             Ok(m) => m,
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
                 findings.push(Finding::new("S004", p, "Tracked file missing on disk"));
