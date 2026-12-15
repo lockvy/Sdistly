@@ -64,7 +64,7 @@ impl Inventory {
             let e = zip.by_index_raw(i)?;
             names.insert(
                 e.name_raw().to_vec(),
-                (e.name().to_owned(), e.size(), e.is_dir(), e.is_symlink()),
+                (e.name()?.into_owned(), e.size(), e.is_dir(), e.is_symlink()),
             );
         }
         let mut r = zip.into_inner();
