@@ -1,0 +1,40 @@
+{
+  "before_findings": null,
+  "diff": "",
+  "projects": [
+    {
+      "backend": "setuptools",
+      "config": "defaults",
+      "elapsed_ms": 26.4889,
+      "findings": [
+        {
+          "code": "S001",
+          "message": "Estimated missing (resource)",
+          "path": "src/garden/colors.json",
+          "severity": "error"
+        }
+      ],
+      "included": 4,
+      "mode": "static",
+      "project": "garden",
+      "sizes": {
+        "Python source": 15,
+        "configuration": 41,
+        "documentation": 10,
+        "license": 14
+      },
+      "stages_ms": {
+        "archive_or_build": 0.0015999999999999999,
+        "compare_and_stat": 0.2097,
+        "parse": 0.6725,
+        "suggest": 0.0023,
+        "vcs": 25.5989
+      },
+      "suggestions": [
+        "include src/garden/colors.json"
+      ],
+      "tracked": 5,
+      "vcs": "git"
+    }
+  ]
+}

@@ -24,7 +24,7 @@ jobs:
       - run: cargo build --release --locked
       - shell: bash
         run: |
-          host=$(rustc -vV | awk '/^host:/ {print $2}')
+          host=$(rustc -vV | awk '/^host:/ {print $2}' | tr -d '\r')
           ext=""
           if [[ "$host" == *windows* ]]; then ext=".exe"; fi
           target/release/sdistly$ext --version | grep -F "${GITHUB_REF_NAME#v}"

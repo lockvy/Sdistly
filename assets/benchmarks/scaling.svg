@@ -3,24 +3,24 @@
 <g font-family="system-ui,sans-serif" fill="#f0f6fc">
 <text x="30" y="40" font-size="21" font-weight="600">Static analysis · warm wall time (log1p scale)</text>
 <text x="30" y="84">100 files</text>
-<rect x="282" y="68" width="242.20" height="19" rx="4" fill="#34d399"/>
-<text text-anchor="end" x="895" y="84">44.91 ms</text>
+<rect x="282" y="68" width="246.68" height="19" rx="4" fill="#34d399"/>
+<text text-anchor="end" x="895" y="84">48.00 ms</text>
 <text x="30" y="127">1,000 files</text>
-<rect x="282" y="111" width="244.26" height="19" rx="4" fill="#34d399"/>
-<text text-anchor="end" x="895" y="127">46.42 ms</text>
+<rect x="282" y="111" width="254.49" height="19" rx="4" fill="#34d399"/>
+<text text-anchor="end" x="895" y="127">54.44 ms</text>
 <text x="30" y="170">10,000 files</text>
-<rect x="282" y="154" width="264.01" height="19" rx="4" fill="#34d399"/>
-<text text-anchor="end" x="895" y="170">63.79 ms</text>
+<rect x="282" y="154" width="270.70" height="19" rx="4" fill="#34d399"/>
+<text text-anchor="end" x="895" y="170">70.59 ms</text>
 <text x="30" y="213">50,000 files</text>
-<rect x="282" y="197" width="312.01" height="19" rx="4" fill="#34d399"/>
-<text text-anchor="end" x="895" y="213">137.31 ms</text>
+<rect x="282" y="197" width="313.50" height="19" rx="4" fill="#34d399"/>
+<text text-anchor="end" x="895" y="213">139.65 ms</text>
 <text x="30" y="256">100,000 files</text>
-<rect x="282" y="240" width="341.67" height="19" rx="4" fill="#34d399"/>
-<text text-anchor="end" x="895" y="256">220.01 ms</text>
+<rect x="282" y="240" width="343.75" height="19" rx="4" fill="#34d399"/>
+<text text-anchor="end" x="895" y="256">225.67 ms</text>
 <text x="30" y="299">500,000 files</text>
-<rect x="282" y="283" width="432.97" height="19" rx="4" fill="#34d399"/>
-<text text-anchor="end" x="895" y="299">934.10 ms</text>
+<rect x="282" y="283" width="432.85" height="19" rx="4" fill="#34d399"/>
+<text text-anchor="end" x="895" y="299">923.42 ms</text>
 <text x="30" y="342">1,000,000 files</text>
 <rect x="282" y="326" width="475.00" height="19" rx="4" fill="#34d399"/>
-<text text-anchor="end" x="895" y="342">1,815.51 ms</text>
+<text text-anchor="end" x="895" y="342">1,796.65 ms</text>
 </g></svg>

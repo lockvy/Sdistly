@@ -3,15 +3,15 @@
 <g font-family="system-ui,sans-serif" fill="#f0f6fc">
 <text x="30" y="40" font-size="21" font-weight="600">Two builds · sampled peak RSS</text>
 <text x="30" y="84">Sdistly  /  100 files</text>
-<rect x="282" y="68" width="335.34" height="19" rx="4" fill="#34d399"/>
-<text text-anchor="end" x="895" y="84">81.13 MiB</text>
+<rect x="282" y="68" width="336.51" height="19" rx="4" fill="#34d399"/>
+<text text-anchor="end" x="895" y="84">83.37 MiB</text>
 <text x="30" y="127">check-manifest  /  100 files</text>
-<rect x="282" y="111" width="465.60" height="19" rx="4" fill="#92a8bf"/>
-<text text-anchor="end" x="895" y="127">112.64 MiB</text>
+<rect x="282" y="111" width="465.78" height="19" rx="4" fill="#92a8bf"/>
+<text text-anchor="end" x="895" y="127">115.39 MiB</text>
 <text x="30" y="170">Sdistly  /  1,000 files</text>
-<rect x="282" y="154" width="341.34" height="19" rx="4" fill="#34d399"/>
-<text text-anchor="end" x="895" y="170">82.58 MiB</text>
+<rect x="282" y="154" width="342.46" height="19" rx="4" fill="#34d399"/>
+<text text-anchor="end" x="895" y="170">84.84 MiB</text>
 <text x="30" y="213">check-manifest  /  1,000 files</text>
 <rect x="282" y="197" width="475.00" height="19" rx="4" fill="#92a8bf"/>
-<text text-anchor="end" x="895" y="213">114.92 MiB</text>
+<text text-anchor="end" x="895" y="213">117.68 MiB</text>
 </g></svg>

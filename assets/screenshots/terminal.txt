@@ -1,0 +1,29 @@
+$ cargo install --locked --path . --root .local/demo --quiet
+$ sdistly --version
+sdistly 0.1.0-alpha.1
+$ sdistly check
+Sdistly  garden  ·  setuptools  ·  git  ·  static
+5 tracked  ·  4 selected  ·  80 B  ·  27.0 ms
+Estimate only. Verify with --archive or a trusted --build.
+S001  error  src/garden/colors.json  Estimated missing (resource)
+
+Suggested MANIFEST.in rules
+    include src/garden/colors.json
+Preview with sdistly fix --dry-run
+$ sdistly fix --dry-run
+--- a/MANIFEST.in
++++ b/MANIFEST.in
+@@ -0,0 +1 @@
++include src/garden/colors.json
+$ sdistly fix
+Sdistly  garden  ·  setuptools  ·  git  ·  static
+5 tracked  ·  5 selected  ·  100 B  ·  24.7 ms
+Estimate only. Verify with --archive or a trusted --build.
+No discrepancies found.
+Wrote MANIFEST.in and rechecked. Review and stage it with version control.
+$ git add MANIFEST.in
+$ sdistly check
+Sdistly  garden  ·  setuptools  ·  git  ·  static
+6 tracked  ·  6 selected  ·  131 B  ·  24.7 ms
+Estimate only. Verify with --archive or a trusted --build.
+No discrepancies found.

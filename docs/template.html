@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@TITLE@ · Sdistly</title><link rel="icon" href="assets/branding/favicon.svg">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fcfdfc,#0d1117);--layer:light-dark(#f1f6f4,#161d25);--line:light-dark(#d7e1dd,#25343d);--text:light-dark(#192822,#dce7ef);--muted:light-dark(#54675f,#9bafbb);--accent:light-dark(#007052,#34d399);--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,sans-serif}
+header{height:68px;border-bottom:1px solid var(--line);display:flex;gap:24px;padding:0 max(4vw,calc((100vw - 1240px)/2));align-items:center;position:sticky;top:0;background:var(--bg);z-index:2}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:750;margin-right:auto;color:var(--text);letter-spacing:-.8px}
+.brand img{width:36px}.version{color:var(--muted);font:12px var(--mono)}
+a{color:var(--accent);text-underline-offset:4px}a:hover{text-decoration:underline}header a,aside a{text-decoration:none}
+button,input{color:inherit;background:var(--layer);border:1px solid var(--line);border-radius:7px;font:inherit;font-size:14px;padding:7px 11px}
+button{cursor:pointer}input{width:100%;margin-bottom:14px}button:hover,input:focus{border-color:var(--accent)}
+.layout{max-width:1240px;margin:auto;display:grid;grid-template-columns:244px minmax(0,1fr);gap:clamp(30px,6vw,96px);padding:0 24px}
+aside{height:calc(100vh - 68px);overflow:auto;position:sticky;top:68px;padding:34px 16px 25px 0;border-right:1px solid var(--line)}
+aside a{display:block;color:var(--muted);font-size:14px;padding:6px 10px;border-radius:5px}aside a[hidden]{display:none}.active{background:var(--layer);color:var(--accent);font-weight:650}
+main{min-width:0;padding:50px 0 110px;max-width:830px}h1,h2,h3{line-height:1.16;letter-spacing:-.03em;scroll-margin:90px}
+h1{font-size:clamp(36px,4vw,54px);margin:0 0 .48em}h2{font-size:27px;margin-top:1.7em}h3{font-size:20px;margin-top:1.6em}
+code{font: .9em/1.65 var(--mono);background:var(--layer);border-radius:5px;padding:2px 5px;overflow-wrap:anywhere}
+pre{position:relative;background:#101920;color:#dceee6;border-radius:12px;padding:42px 20px 18px;overflow:auto}
+pre code{background:transparent;padding:0}pre button{position:absolute;top:8px;right:10px;background:#22333c;color:#9fe8c9;border:none;padding:4px 10px}
+table{border-collapse:collapse;display:block;overflow:auto;font-size:14px;max-width:100%}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}th{background:var(--layer)}
+main img{max-width:100%;border-radius:12px}p,li{overflow-wrap:anywhere}li+li{margin-top:7px}
+.next{display:block;border-top:1px solid var(--line);margin-top:48px;padding-top:18px;font-weight:600}
+.eyebrow{font:600 13px var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+#menu{display:none}.cta{display:inline-block;font-weight:650;border-radius:8px;background:#34d399;color:#052c23;padding:10px 18px;text-decoration:none}
+@media(max-width:760px){.layout{display:block;padding:0 18px}aside{display:none}aside.open{display:block;position:fixed;inset:68px 0 0;background:var(--bg);z-index:1;padding:20px}#menu{display:block}header{gap:12px}.version{display:none}main{padding-top:30px}header a{font-size:14px}}
+</style></head>
+<body><header><button id="menu">Menu</button><a class="brand" href="index.html"><img src="assets/branding/favicon.svg" alt="">Sdistly <span class="version">0.1.0-alpha.1</span></a><a href="https://github.com/lockvy/Sdistly">GitHub ↗</a><button id="theme" aria-label="Toggle theme">◐</button></header>
+<div class="layout"><aside><input type="search" placeholder="Search docs   /" aria-label="Search docs"><nav>@NAV@</nav><small hidden id="empty">No pages found</small></aside><main>@BODY@@NEXT@</main></div>
+<script>
+const $=s=>document.querySelector(s),aside=$('aside'),search=$('input'),index=@INDEX@;
+$('#menu').onclick=()=>aside.classList.toggle('open');
+$('#theme').onclick=()=>{const el=document.documentElement;el.style.colorScheme=(el.style.colorScheme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark'?'light':'dark';localStorage.setItem('theme',el.style.colorScheme)};
+document.documentElement.style.colorScheme=localStorage.getItem('theme')||'';
+search.oninput=()=>{let n=0;document.querySelectorAll('nav a').forEach(a=>{a.hidden=!(a.textContent.toLowerCase()+' '+index[a.dataset.page]).includes(search.value.toLowerCase().trim());if(!a.hidden)n++});$('#empty').hidden=n>0};
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==search){e.preventDefault();aside.classList.add('open');search.focus()}if(e.key==='Escape'){aside.classList.remove('open');search.blur()}});
+document.querySelectorAll('pre').forEach(pre=>{const btn=document.createElement('button'),code=pre.textContent;btn.textContent='Copy';pre.append(btn);btn.onclick=async()=>{try{await navigator.clipboard.writeText(code);btn.textContent='Copied'}catch{btn.textContent='Select text'}setTimeout(()=>btn.textContent='Copy',1600)}});
+</script></body></html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sdistly · Distribution report</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7faf9,#0d1117);--ink:light-dark(#11241f,#f0f6fc);--line:light-dark(#ccd8d4,#303b43);--mint:light-dark(#047857,#34d399)}
+*{box-sizing:border-box}body{margin:auto;padding:4vw;max-width:1080px;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui}header,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header strong{margin-right:auto;font-size:22px;color:var(--mint)}h1{font-size:clamp(30px,5vw,56px);letter-spacing:-.045em;margin:1em 0 .3em}button,input,select{font:inherit;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit}button,summary{cursor:pointer}input{flex:1;min-width:120px}section{border-top:1px solid var(--line);margin:28px 0;padding:10px 0}h2{margin-bottom:0}h3,summary{color:var(--mint)}pre,details{padding:8px 14px;border-left:2px solid var(--line);margin:5px 0;overflow-wrap:anywhere;white-space:pre-wrap}article{padding:9px 0;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}[data-level=error]{color:light-dark(#a62c24,#ff968b)}meter{accent-color:var(--mint);width:40%;margin-right:12px}small{opacity:.8}
+</style>
+<header><strong>◩ &nbsp; Sdistly</strong><button id="theme">Light / dark</button><button id="save">Export JSON ↓</button></header>
+<h1>Distribution report</h1><p id="total"></p>
+<nav><input aria-label="Search" id="q" placeholder="Search files, codes or packages"><select aria-label="Severity" id="filter"><option value="">All findings</option><option>error</option><option>warning</option><option>info</option></select></nav>
+<main></main><script type="application/json" id="data">{"before_findings":null,"diff":"","projects":[{"backend":"setuptools","config":"defaults","elapsed_ms":26.474899999999998,"findings":[{"code":"S001","message":"Estimated missing (resource)","path":"src/garden/colors.json","severity":"error"}],"included":4,"mode":"static","project":"garden","sizes":{"Python source":15,"configuration":41,"documentation":10,"license":14},"stages_ms":{"archive_or_build":0.0022,"compare_and_stat":0.2257,"parse":0.6817000000000001,"suggest":0.0031,"vcs":25.5584},"suggestions":["include src/garden/colors.json"],"tracked":5,"vcs":"git"}]}</script>
+<script>
+const $=s=>document.querySelector(s),data=JSON.parse($('#data').textContent),main=$('main');
+function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
+function draw(){
+ main.replaceChildren();let count=0;
+ for(const p of data.projects){
+ const root=add(main,'section','');add(root,'h2',p.project);
+ add(root,'small',[p.backend,p.vcs,p.mode==='static'?'Static estimate · verify with an archive':p.mode,p.config].join(' / '));
+ add(root,'p',p.tracked+' tracked · '+p.included+' selected · '+p.elapsed_ms.toFixed(1)+' ms');
+ const sum=Object.values(p.sizes).reduce((a,b)=>a+b,0);
+ for(const [name,n] of Object.entries(p.sizes)){
+ const line=add(root,'div',''),m=add(line,'meter','');m.max=sum||1;m.value=n;add(line,'span',name+' · '+n.toLocaleString()+' B')
+ }
+ const groups=new Map();groups.set('',root);let hits=0;
+ const heading=add(root,'h3','');
+ for(const f of p.findings){
+ if($('#filter').value&&f.severity!==$('#filter').value)continue;
+ if(![p.project,f.path,f.message,f.code].join(' ').toLowerCase().includes($('#q').value.toLowerCase()))continue;
+ count++;hits++;let parent=root,key='';
+ const parts=f.path.split('/'),file=parts.pop();
+ for (const dir of parts){key+='/'+dir;if(!groups.has(key)){
+ const d=add(parent,'details','');d.open=true;add(d,'summary',dir);groups.set(key,d)}parent=groups.get(key)}
+ const line=add(parent,'article','');add(line,'b',f.code+' · '+file).dataset.level=f.severity;add(line,'div',f.message)
+ }
+ heading.textContent=hits+' matching findings';
+ if(p.suggestions.length){add(root,'h3','Suggested MANIFEST.in rules');add(root,'pre',p.suggestions.join('\n'))}
+ }
+ $('#total').textContent=data.projects.length+' projects · '+count+' visible findings'+(data.before_findings===null?'':' · Before '+data.before_findings+' → after '+data.projects[0].findings.length);
+ if(data.diff)add(main,'pre',data.diff)
+}
+$('#save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='sdistly.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('#theme').onclick=()=>{const s=document.documentElement.style;s.colorScheme=(s.colorScheme|| (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark'?'light':'dark'};
+$('#q').oninput=$('#filter').onchange=draw;draw()
+</script></html>

@@ -3,15 +3,15 @@
 <g font-family="system-ui,sans-serif" fill="#f0f6fc">
 <text x="30" y="40" font-size="21" font-weight="600">Two builds · warm wall time</text>
 <text x="30" y="84">Sdistly  /  100 files</text>
-<rect x="282" y="68" width="218.84" height="19" rx="4" fill="#34d399"/>
-<text text-anchor="end" x="895" y="84">1,297.78 ms</text>
+<rect x="282" y="68" width="233.25" height="19" rx="4" fill="#34d399"/>
+<text text-anchor="end" x="895" y="84">1,304.87 ms</text>
 <text x="30" y="127">check-manifest  /  100 files</text>
-<rect x="282" y="111" width="239.12" height="19" rx="4" fill="#92a8bf"/>
-<text text-anchor="end" x="895" y="127">1,418.07 ms</text>
+<rect x="282" y="111" width="264.41" height="19" rx="4" fill="#92a8bf"/>
+<text text-anchor="end" x="895" y="127">1,479.20 ms</text>
 <text x="30" y="170">Sdistly  /  1,000 files</text>
-<rect x="282" y="154" width="443.15" height="19" rx="4" fill="#34d399"/>
-<text text-anchor="end" x="895" y="170">2,628.03 ms</text>
+<rect x="282" y="154" width="451.98" height="19" rx="4" fill="#34d399"/>
+<text text-anchor="end" x="895" y="170">2,528.54 ms</text>
 <text x="30" y="213">check-manifest  /  1,000 files</text>
 <rect x="282" y="197" width="475.00" height="19" rx="4" fill="#92a8bf"/>
-<text text-anchor="end" x="895" y="213">2,816.91 ms</text>
+<text text-anchor="end" x="895" y="213">2,657.34 ms</text>
 </g></svg>
