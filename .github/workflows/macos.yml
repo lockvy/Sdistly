@@ -36,7 +36,7 @@ jobs:
           path: packages/*
           if-no-files-found: error
   attach:
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    if: always() && !cancelled() && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     needs: apple
     runs-on: ubuntu-latest
     permissions:

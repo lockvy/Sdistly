@@ -21,7 +21,7 @@ On the [release page](https://github.com/lockvy/Sdistly/releases) select the des
 
 - Windows x64 uses `sdistly-x86_64-pc-windows-msvc.exe`. For ARM64 use the `aarch64` prefix in place of `x86_64`. Check with `Get-FileHash .\sdistly-x86_64-pc-windows-msvc.exe -Algorithm SHA256`. Rename the verified file to `sdistly.exe` and place it in a directory on PATH.
 - Linux uses `x86_64-unknown-linux-gnu` or `aarch64-unknown-linux-gnu`. Run `sha256sum sdistly-x86_64-unknown-linux-gnu` then `install -m 755 sdistly-x86_64-unknown-linux-gnu ~/.local/bin/sdistly` after creating the directory.
-- macOS uses `x86_64-apple-darwin` or `aarch64-apple-darwin`. Use `shasum -a 256` and the same install command with the correct filename. Build locally if platform signing policies prevent execution.
+- macOS uses `x86_64-apple-darwin` or `aarch64-apple-darwin`. Mac binaries have individual .sha256 sidecars. Download the matching pair, run `shasum -a 256 -c sdistly-x86_64-apple-darwin.sha256` with the appropriate architecture, then use the same install command with the correct filename. Build locally if platform signing policies prevent execution.
 
 No registry or package manager release is required. Remove a Cargo installation with `cargo uninstall sdistly`.
 

@@ -15,6 +15,14 @@ jobs:
           persist-credentials: false
       - run: cargo fmt --check
       - run: cargo clippy --locked --all-targets --all-features -- -D warnings
+      - name: Verify package scope with an ignored nested license
+        run: |
+          mkdir -p .local/fixture
+          echo fixture > .local/fixture/LICENSE
+          cargo package --locked --list > "$RUNNER_TEMP/contents"
+          if grep -q '^\.local/' "$RUNNER_TEMP/contents"; then exit 1; fi
+          grep -Fx 'src/report.html' "$RUNNER_TEMP/contents"
+          grep -Fx 'THIRD_PARTY_NOTICES.md' "$RUNNER_TEMP/contents"
       - run: cargo doc --locked --no-deps
         env:
           RUSTDOCFLAGS: -D warnings

@@ -32,7 +32,7 @@ Static selection is an estimate. Real backend behavior requires an archive or bu
 | x86_64-unknown-linux-gnu | 31 | Ubuntu 24.04 x64 |
 | aarch64-unknown-linux-gnu | 31 | Ubuntu 24.04 ARM64 |
 
-macOS builds are requested separately. Earlier hosted jobs expired without acquiring runners. Only use a binary if the corresponding native job succeeded and a release checksum is available.
+The [separate macOS workflow](https://github.com/lockvy/Sdistly/actions/runs/49690877654) passed the Intel native build and tests for the alpha tag. Apple Silicon is a separate job. Earlier hosted jobs expired without acquiring runners. Only use a binary if the corresponding native job succeeded and a release checksum is available.
 
 | Integration | Evidence |
 |---|---|

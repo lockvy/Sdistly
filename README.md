@@ -234,7 +234,7 @@ Use `target/release/sdistly.exe` on Windows. [Benchmark instructions](docs/perfo
 
 ## Platforms
 
-Native builds and tests passed for x64 and ARM64 on Windows and Linux. The compatibility suite exercises Git, Mercurial, SVN and Breezy, plus Python 3.12 with setuptools, Hatchling, Poetry Core, Flit Core, PDM and uv_build. Check the [verification matrix](COMPATIBILITY.md#verification-matrix) before assuming support for a different combination.
+Native builds and tests passed for x64 and ARM64 on Windows and Linux, and for Intel macOS. The compatibility suite exercises Git, Mercurial, SVN and Breezy, plus Python 3.12 with setuptools, Hatchling, Poetry Core, Flit Core, PDM and uv_build. Check the [verification matrix](COMPATIBILITY.md#verification-matrix) before assuming support for a different combination.
 
 ## FAQ
 
