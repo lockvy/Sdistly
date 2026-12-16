@@ -1,6 +1,11 @@
 name: macOS
 on:
   workflow_dispatch:
+    inputs:
+      revision:
+        description: Tag or commit to verify on the alternate Apple Silicon image
+        required: true
+        type: string
   push:
     tags: ['v*']
 permissions:
@@ -10,11 +15,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26, macos-26-intel]
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["macos-15"]' || '["macos-26","macos-26-intel"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.revision || github.sha }}
           persist-credentials: false
       - run: cargo test --locked --all-features
       - run: cargo build --locked --release
@@ -30,7 +36,7 @@ jobs:
           path: packages/*
           if-no-files-found: error
   attach:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     needs: apple
     runs-on: ubuntu-latest
     permissions:

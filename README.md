@@ -8,12 +8,14 @@
   <a href="MIGRATION.md">Migrate</a>
 </p>
 
+[![Release](https://img.shields.io/github/v/release/lockvy/Sdistly?include_prereleases)](https://github.com/lockvy/Sdistly/releases)
 [![CI](https://img.shields.io/github/actions/workflow/status/lockvy/Sdistly/ci.yml?branch=main&label=CI)](https://github.com/lockvy/Sdistly/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/github/actions/workflow/status/lockvy/Sdistly/test.yml?branch=main&label=tests)](https://github.com/lockvy/Sdistly/actions/workflows/test.yml)
 [![Coverage at 777e43d](https://img.shields.io/badge/coverage-91.45%25-10b981)](COMPATIBILITY.md#coverage-method)
 [![Rust](https://img.shields.io/badge/Rust-1.88%2B-276b56)](Cargo.toml)
 [![Windows and Linux](https://img.shields.io/badge/Windows%20%7C%20Linux-x64%20%2B%20ARM64-276b56)](COMPATIBILITY.md#verification-matrix)
 [![MIT](https://img.shields.io/github/license/lockvy/Sdistly)](LICENSE)
+[![Documentation](https://img.shields.io/github/actions/workflow/status/lockvy/Sdistly/docs.yml?branch=main&label=docs)](https://lockvy.github.io/Sdistly/)
 
 **Sdistly** checks whether the files you track in version control reach your Python source distribution. Find a missing template before publishing, inspect an existing archive without Python, or run your real build backend twice to catch a stale file list.
 
@@ -86,6 +88,8 @@ The paired test runs **two setuptools builds per invocation** with isolation dis
 Larger runs measure static analysis separately, up to one million tracked files. No 10× build speedup was observed. The host ran other work during measurement. Three repeats, a short polling interval and warm filesystem caches limit precision.
 
 [All timing tables, scaling and memory charts](BENCHMARKS.md) · [Raw samples](benchmarks/raw.json) · [Reproduction](BENCHMARKS.md#reproduce)
+
+On the pinned check-manifest checkout itself, the [real-project trial](benchmarks/upstream.json) measured a warm median of 452.39 ms for Sdistly and 600.83 ms for check-manifest 0.51. Both ran the legacy setuptools build twice. The package has only 17 tracked files. See [the real-project method](docs/performance.md#real-project-comparison).
 
 ## Installation
 
@@ -253,3 +257,8 @@ Distributed under the [MIT License](LICENSE). Sdistly adapts behavior from [Chec
 ---
 
 [Documentation](https://lockvy.github.io/Sdistly/) · [Releases](https://github.com/lockvy/Sdistly/releases) · [Issues](https://github.com/lockvy/Sdistly/issues) · [Changelog](CHANGELOG.md)
+
+[![Downloads](https://img.shields.io/github/downloads/lockvy/Sdistly/total)](https://github.com/lockvy/Sdistly/releases)
+[![Stars](https://img.shields.io/github/stars/lockvy/Sdistly)](https://github.com/lockvy/Sdistly/stargazers)
+[![Forks](https://img.shields.io/github/forks/lockvy/Sdistly)](https://github.com/lockvy/Sdistly/forks)
+[![Last commit](https://img.shields.io/github/last-commit/lockvy/Sdistly)](https://github.com/lockvy/Sdistly/commits/main/)
