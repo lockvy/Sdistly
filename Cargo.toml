@@ -11,7 +11,16 @@ description = "Compare Python source distributions with version control and repa
 repository = "https://github.com/lockvy/Sdistly"
 categories = ["command-line-utilities", "development-tools"]
 keywords = ["sdist", "python", "manifest", "packaging"]
-include = ["/src/**", "/LICENSE", "/README.md", "/Cargo.toml", "/Cargo.lock", "/THIRD_PARTY_NOTICES.md"]
+include = [
+    "/src/**",
+    "/tests/suite.rs",
+    "/examples/inspect.rs",
+    "/LICENSE",
+    "/README.md",
+    "/Cargo.toml",
+    "/Cargo.lock",
+    "/THIRD_PARTY_NOTICES.md",
+]
 
 [dependencies]
 anyhow = "1"
